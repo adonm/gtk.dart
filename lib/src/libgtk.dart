@@ -6,7 +6,7 @@ import 'package:meta/meta.dart';
 import 'libgtk.g.dart';
 
 LibGtk? _lib;
-LibGtk get lib => _lib ??= LibGtk(ffi.DynamicLibrary.open('libgtk-3.so.0'));
+LibGtk get lib => _lib ??= LibGtk(ffi.DynamicLibrary.process());
 
 @visibleForTesting
 void overrideLibGtkForTesting(LibGtk lib) => _lib = lib;
@@ -64,8 +64,7 @@ extension ObjectX on Object {
       case String:
         final gvalue = allocator<GValue>();
         lib.g_value_init(gvalue, G_TYPE_STRING);
-        lib.g_value_set_string(
-            gvalue, (this as String).toNativeUtf8(allocator: allocator).cast());
+        lib.g_value_set_string(gvalue, (this as String).toNativeUtf8(allocator: allocator).cast());
         return gvalue;
       default:
         throw UnsupportedError('Unsupported type: $runtimeType');
