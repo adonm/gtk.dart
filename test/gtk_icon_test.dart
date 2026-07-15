@@ -27,9 +27,7 @@ void main() {
       ffi.using((arena) {
         mockLibGtk(
           allocator: arena,
-          properties: {
-            'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')
-          },
+          properties: {'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')},
           iconName: '',
           themeName: 'Yaru',
         );
@@ -44,9 +42,7 @@ void main() {
       ffi.using((arena) {
         mockLibGtk(
           allocator: arena,
-          properties: {
-            'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')
-          },
+          properties: {'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')},
           iconName: 'folder',
           themeName: 'TestTheme',
           iconFile: '/usr/share/icons/TestTheme/48x48/places/folder.png',
@@ -61,11 +57,9 @@ void main() {
 
     test('returns overridden theme icon', () {
       ffi.using((arena) {
-        mockLibGtk(
+        final MockLibGtk mock = mockLibGtk(
           allocator: arena,
-          properties: {
-            'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')
-          },
+          properties: {'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')},
           iconName: 'folder',
           themeName: 'TestTheme',
           iconFile: '/usr/share/icons/MyTheme/48x48/places/folder.png',
@@ -75,16 +69,17 @@ void main() {
           icon.findIcon('folder', size: 48),
           '/usr/share/icons/MyTheme/48x48/places/folder.png',
         );
+        verify(mock.gtk_icon_theme_new()).called(1);
+        verify(mock.gtk_icon_theme_set_custom_theme(any, any)).called(1);
+        verify(mock.g_object_unref(any)).called(1);
       });
     });
 
     test('passes size and scale to lookup call', () {
       ffi.using((arena) {
-        mockLibGtk(
+        final MockLibGtk mock = mockLibGtk(
           allocator: arena,
-          properties: {
-            'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')
-          },
+          properties: {'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')},
           iconName: 'folder',
           themeName: 'TestTheme',
           iconFile: '/usr/share/icons/T/96x96@2/folder.png',
@@ -94,6 +89,15 @@ void main() {
           icon.findIcon('folder', size: 48, scale: 2),
           '/usr/share/icons/T/96x96@2/folder.png',
         );
+        verify(
+          mock.gtk_icon_theme_lookup_icon_for_scale(
+            any,
+            any,
+            48,
+            2,
+            gtk.GtkIconLookupFlags.GTK_ICON_LOOKUP_FORCE_SIZE,
+          ),
+        ).called(1);
       });
     });
   });
@@ -103,9 +107,7 @@ void main() {
       ffi.using((arena) {
         mockLibGtk(
           allocator: arena,
-          properties: {
-            'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')
-          },
+          properties: {'gtk-icon-theme-name': MockGValue(gtk.G_TYPE_STRING, 'Yaru')},
           iconName: 'folder',
           themeName: 'TestTheme',
           iconFile: '/usr/share/icons/TestTheme/48x48/places/folder.png',

@@ -94,7 +94,7 @@ class GtkApplicationNotifier {
   @visibleForTesting
   void notifyCommandLine(List<String> args) {
     _commandLine = args;
-    final listeners = List.of(_commandLineListeners);
+    final listeners = List<GtkCommandLineListener>.of(_commandLineListeners);
     for (final listener in listeners) {
       listener(args);
     }
@@ -104,7 +104,7 @@ class GtkApplicationNotifier {
   @protected
   @visibleForTesting
   void notifyOpen({required List<String> files, required String hint}) {
-    final listeners = List.of(_openListeners);
+    final listeners = List<GtkOpenListener>.of(_openListeners);
     for (final listener in listeners) {
       listener(files, hint);
     }
@@ -113,16 +113,14 @@ class GtkApplicationNotifier {
   Future<void> _handleMethodCall(MethodCall call) async {
     switch (call.method) {
       case 'command-line':
-        final args = call.arguments as List;
+        final args = call.arguments as List<dynamic>;
         notifyCommandLine(args.cast<String>());
-        break;
       case 'open':
-        final args = call.arguments as Map;
+        final args = call.arguments as Map<dynamic, dynamic>;
         notifyOpen(
-          files: (args['files'] as List).cast<String>(),
+          files: (args['files'] as List<dynamic>).cast<String>(),
           hint: args['hint'].toString(),
         );
-        break;
       default:
         throw UnsupportedError(call.method);
     }

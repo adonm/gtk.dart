@@ -7,7 +7,7 @@ class GtkSettingsImpl with ChangeNotifier implements GtkSettings {
   Object? getProperty(String name) => null;
 
   @override
-  Stream<Object?> notifyProperty(String name) => Stream.empty();
+  Stream<Object?> notifyProperty(String name) => const Stream<Object?>.empty();
 
   @override
   void setProperty(String name, Object value) {}

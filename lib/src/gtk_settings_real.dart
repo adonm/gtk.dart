@@ -25,7 +25,7 @@ class GtkSettingsImpl with ChangeNotifier implements GtkSettings {
   @override
   Object? getProperty(String name) {
     return ffi.using((arena) {
-      final value = arena<ffi.GValue>();
+      final ffi.Pointer<ffi.GValue> value = arena<ffi.GValue>();
       lib.g_object_get_property(
         lib.gtk_settings_get_default().cast(),
         name.toNativeUtf8(allocator: arena).cast(),
@@ -37,16 +37,20 @@ class GtkSettingsImpl with ChangeNotifier implements GtkSettings {
 
   @override
   Stream<Object?> notifyProperty(String name) {
-    return _controller.stream
-        .where((event) => event == name)
-        .map((event) => getProperty(name));
+    return _controller.stream.where((event) => event == name).map((event) => getProperty(name));
   }
 
-  Future<dynamic> _handleMethodCall(MethodCall call) async {
+  Future<void> _handleMethodCall(MethodCall call) async {
     switch (call.method) {
       case 'notify':
-        _controller.add(call.arguments);
-        break;
+        final Object? arguments = call.arguments;
+        if (arguments is! String) {
+          throw PlatformException(
+            code: 'invalid-arguments',
+            message: 'The GTK property name must be a string.',
+          );
+        }
+        _controller.add(arguments);
       default:
         throw MissingPluginException('$call');
     }

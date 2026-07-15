@@ -1,3 +1,8 @@
+## 2.3.0
+
+- Support GTK 3 and GTK 4 processes, including themed icon lookup.
+- Fail explicitly when both or neither GTK major is loaded.
+
 ## 2.2.0
 
 - Add `GtkIcon` wrapper for GTK icons

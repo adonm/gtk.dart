@@ -4,6 +4,22 @@
 [![CI](https://github.com/ubuntu-flutter-community/gtk.dart/actions/workflows/ci.yaml/badge.svg)](https://github.com/ubuntu-flutter-community/gtk.dart/actions/workflows/ci.yaml)
 [![codecov](https://codecov.io/gh/ubuntu-flutter-community/gtk.dart/branch/main/graph/badge.svg?token=c9t1uqCGob)](https://codecov.io/gh/ubuntu-flutter-community/gtk.dart)
 
+## GTK versions
+
+The package supports Flutter Linux applications using either GTK 3 or GTK 4.
+It detects the GTK major version from the native symbols already loaded by the
+application, so no Dart define or other build-time selection is required.
+
+Exactly one GTK major version must be present in the process. GTK 3 and GTK 4
+cannot safely be used together; the package throws a `StateError` instead of
+selecting one if it detects both versions or cannot detect either version.
+
+## GtkIcon
+
+`GtkIcon` looks up icon files using the GTK 3 or GTK 4 icon theme API selected
+for the application. The same Dart API and theme override behavior are used for
+both GTK versions.
+
 ## GtkSettings
 
 [GtkSettings](https://docs.gtk.org/gtk3/class.Settings.html) provide a mechanism
